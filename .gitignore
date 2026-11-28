@@ -1,0 +1,7 @@
+build/
+dist/
+*.exe
+*.tmp
+*.log
+cmd/sezji/*.syso
+cmd/setup/*.syso
