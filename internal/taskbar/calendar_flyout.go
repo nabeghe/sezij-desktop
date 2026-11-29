@@ -7,8 +7,8 @@ import (
 	"syscall"
 	"time"
 
-	"sezji/internal/calendar"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/win32"
 )
 
 func isCandidateFlyoutClass(cls string) bool {

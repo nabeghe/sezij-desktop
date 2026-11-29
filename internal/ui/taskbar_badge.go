@@ -6,12 +6,12 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/graphics"
-	"sezji/internal/taskbar"
-	"sezji/internal/win32"
+	"sezij/internal/graphics"
+	"sezij/internal/taskbar"
+	"sezij/internal/win32"
 )
 
-const taskbarBadgeClassName = "SezjiTaskbarDateBadge"
+const taskbarBadgeClassName = "SezijTaskbarDateBadge"
 
 var (
 	badgeMu        sync.RWMutex

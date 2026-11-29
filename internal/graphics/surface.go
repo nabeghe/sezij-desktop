@@ -1,6 +1,6 @@
 package graphics
 
-import "sezji/internal/win32"
+import "sezij/internal/win32"
 
 // CompositionSurface owns a window's Direct2D device context, DXGI composition
 // swap chain, DirectComposition visual, effect group, and HWND target.

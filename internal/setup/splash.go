@@ -5,11 +5,11 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 const (
-	splashClassName   = "SezjiSetupSplashWindow"
+	splashClassName   = "SezijSetupSplashWindow"
 	splashAnimTimerID = 1
 	wmSplashProgress  = win32.WM_APP + 1
 	wmSplashFinish    = win32.WM_APP + 2

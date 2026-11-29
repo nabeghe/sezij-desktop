@@ -5,13 +5,13 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 const (
-	settingsClassName       = "SezjiSettingsWindow"
+	settingsClassName       = "SezijSettingsWindow"
 	settingsAnimTimerID     = 1
 	settingsFeedbackTimerID = 2
 	settingsAnimInterval    = 15

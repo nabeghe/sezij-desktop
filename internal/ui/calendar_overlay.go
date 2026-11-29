@@ -8,12 +8,12 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
-const calendarOverlayClassName = "SezjiCalendarOverlayWindow"
+const calendarOverlayClassName = "SezijCalendarOverlayWindow"
 
 var persianWeekdayHeaders = [7]string{"ش", "ی", "د", "س", "چ", "پ", "ج"}
 

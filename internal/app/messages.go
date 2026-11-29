@@ -1,6 +1,6 @@
 package app
 
-import "sezji/internal/win32"
+import "sezij/internal/win32"
 
 const (
 	AppIconResourceID   uint16 = 101
@@ -29,5 +29,5 @@ const (
 	TrayThemeCustomCommand   uint32 = 40014
 	TrayEditThemeFileCommand uint32 = 40015
 
-	InstanceMutexName = `Local\Sezji.Instance`
+	InstanceMutexName = `Local\Sezij.Instance`
 )

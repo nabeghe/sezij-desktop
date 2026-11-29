@@ -8,13 +8,13 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 const (
-	TooltipClassName      = "SezjiTooltipWindow"
+	TooltipClassName      = "SezijTooltipWindow"
 	tooltipAnimationTimer = 1
 	tooltipLoadingTimer   = 2
 	aboutRowText          = "درباره سه‌زیج"

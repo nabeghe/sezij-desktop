@@ -30,7 +30,7 @@ const (
 
 // WinHTTPGetHTTPS fetches a URL over HTTPS via WinHTTP (inheriting the Windows
 // system proxy settings), matching the exact timeouts, headers, and 4 MiB body
-// cap used by Sezji.
+// cap used by Sezij.
 func WinHTTPGetHTTPS(host, path, userAgent, headers string, maxBytes int) ([]byte, bool) {
 	session, _, _ := procWinHttpOpen.Call(
 		uintptr(unsafe.Pointer(UTF16Ptr(userAgent))),

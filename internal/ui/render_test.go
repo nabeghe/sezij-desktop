@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 func TestTooltipAndAboutRenderPipeline(t *testing.T) {

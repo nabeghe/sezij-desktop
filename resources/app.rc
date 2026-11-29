@@ -29,10 +29,10 @@ BEGIN
             VALUE "CompanyName",      "Herminal"
             VALUE "FileDescription",  "Windows 11 date popover and holiday accent"
             VALUE "FileVersion",      "1.0.0.0"
-            VALUE "InternalName",     "sezji"
+            VALUE "InternalName",     "sezij"
             VALUE "LegalCopyright",   "Copyright (C) 2026 Herminal"
-            VALUE "OriginalFilename", "sezji.exe"
-            VALUE "ProductName",      "Sezji"
+            VALUE "OriginalFilename", "sezij.exe"
+            VALUE "ProductName",      "Sezij"
             VALUE "ProductVersion",   "1.0.0.0"
         END
     END

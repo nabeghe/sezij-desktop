@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 var (

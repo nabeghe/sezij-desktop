@@ -1,6 +1,6 @@
 package graphics
 
-import "sezji/internal/win32"
+import "sezij/internal/win32"
 
 func Color(r, g, b int, alpha float32) win32.D2D1ColorF {
 	return win32.D2D1ColorF{

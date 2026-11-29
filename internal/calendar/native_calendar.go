@@ -1,6 +1,6 @@
 package calendar
 
-import "sezji/internal/win32"
+import "sezij/internal/win32"
 
 type Occasion struct {
 	Text    string `json:"text"`

@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 const DefaultHotkey = "Ctrl+Shift+J"
@@ -38,23 +38,23 @@ func configFilePath() string {
 	if localAppData == "" {
 		return ""
 	}
-	dir := filepath.Join(localAppData, "Sezji")
+	dir := filepath.Join(localAppData, "Sezij")
 	_ = os.MkdirAll(dir, 0o755)
 	return filepath.Join(dir, "config.json")
 }
 
-// ThemeFilePath returns %LOCALAPPDATA%\Sezji\theme.json.
+// ThemeFilePath returns %LOCALAPPDATA%\Sezij\theme.json.
 func ThemeFilePath() string {
 	localAppData := os.Getenv("LOCALAPPDATA")
 	if localAppData == "" {
 		return ""
 	}
-	dir := filepath.Join(localAppData, "Sezji")
+	dir := filepath.Join(localAppData, "Sezij")
 	_ = os.MkdirAll(dir, 0o755)
 	return filepath.Join(dir, "theme.json")
 }
 
-// EnsureThemeFile creates %LOCALAPPDATA%\Sezji\theme.json with default colors if missing.
+// EnsureThemeFile creates %LOCALAPPDATA%\Sezij\theme.json with default colors if missing.
 func EnsureThemeFile(defaultBody string) string {
 	path := ThemeFilePath()
 	if path == "" {
@@ -66,7 +66,7 @@ func EnsureThemeFile(defaultBody string) string {
 	return path
 }
 
-// LoadThemeOverrides reads %LOCALAPPDATA%\Sezji\theme.json into a base preset name and hex color map.
+// LoadThemeOverrides reads %LOCALAPPDATA%\Sezij\theme.json into a base preset name and hex color map.
 func LoadThemeOverrides() (string, map[string]string) {
 	base := "cream"
 	overrides := make(map[string]string)
@@ -110,7 +110,7 @@ func LoadThemeOverrides() (string, map[string]string) {
 	return base, overrides
 }
 
-// SaveConfig writes %LOCALAPPDATA%\Sezji\config.json atomically.
+// SaveConfig writes %LOCALAPPDATA%\Sezij\config.json atomically.
 func SaveConfig(cfg Config) bool {
 	path := configFilePath()
 	if path == "" {
@@ -344,7 +344,7 @@ func ResetConfig(defaultThemeJSON string) Config {
 	return cfg
 }
 
-// LoadConfig reads %LOCALAPPDATA%\Sezji\config.json (creating a default file
+// LoadConfig reads %LOCALAPPDATA%\Sezij\config.json (creating a default file
 // with allow_open_in_browser=false, hover_popover_enabled=true, and theme="auto").
 func LoadConfig() Config {
 	cfg := DefaultConfig()

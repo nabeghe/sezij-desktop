@@ -8,7 +8,7 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 type DayOccasions struct {
@@ -30,7 +30,7 @@ func yearEventsCachePath(year int) string {
 	if localAppData == "" || year <= 0 {
 		return ""
 	}
-	dir := filepath.Join(localAppData, "Sezji")
+	dir := filepath.Join(localAppData, "Sezij")
 	_ = os.MkdirAll(dir, 0o755)
 	return filepath.Join(dir, "year-"+strconv.Itoa(year)+".json")
 }

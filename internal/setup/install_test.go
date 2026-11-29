@@ -8,13 +8,13 @@ import (
 	"runtime"
 	"testing"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 func TestExtractPayloadFromFile(t *testing.T) {
 	dir := t.TempDir()
 	src := filepath.Join(dir, "setup.exe")
-	dst := filepath.Join(dir, "sezji.exe")
+	dst := filepath.Join(dir, "sezij.exe")
 
 	stub := []byte("SETUP_STUB_BYTES")
 	payload := append([]byte{'M', 'Z'}, bytes.Repeat([]byte{0xAB}, 128*1024+17)...)

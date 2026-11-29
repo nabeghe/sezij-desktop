@@ -8,13 +8,13 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 const (
-	eventDetailClassName  = "SezjiEventDetailWindow"
+	eventDetailClassName  = "SezijEventDetailWindow"
 	eventDetailAnimTimer  = 1
 	eventDetailLoadTimer  = 2
 	eventDetailCopyTimer  = 3
@@ -1122,10 +1122,10 @@ func (e *EventDetailWindow) handleMessage(hwnd uintptr, msg uint32, wParam, lPar
 		case eventTargetSaveImage:
 			if len(e.detail.ImageData) > 0 {
 				e.inModalDialog = true
-				defName := "sezji-event.jpg"
+				defName := "sezij-event.jpg"
 				ext := "jpg"
 				if strings.HasSuffix(strings.ToLower(e.detail.ImageURL), ".png") {
-					defName = "sezji-event.png"
+					defName = "sezij-event.png"
 					ext = "png"
 				}
 				path, ok := win32.SaveFileDialog(hwnd, defName, ext)

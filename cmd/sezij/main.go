@@ -4,8 +4,8 @@ import (
 	"os"
 	"runtime"
 
-	"sezji/internal/app"
-	"sezji/internal/win32"
+	"sezij/internal/app"
+	"sezij/internal/win32"
 )
 
 func main() {

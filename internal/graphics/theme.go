@@ -5,10 +5,10 @@ import (
 	"strings"
 	"sync"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
-// Theme defines all semantic colors used across Sezji's Direct2D UI cards.
+// Theme defines all semantic colors used across Sezij's Direct2D UI cards.
 type Theme struct {
 	Name       string
 	CardTop    win32.D2D1ColorF
@@ -334,7 +334,7 @@ func applyOverrides(th *Theme, overrides map[string]string) {
 	}
 }
 
-// DefaultThemeJSON returns a human-editable template for %LOCALAPPDATA%\Sezji\theme.json.
+// DefaultThemeJSON returns a human-editable template for %LOCALAPPDATA%\Sezij\theme.json.
 func DefaultThemeJSON() string {
 	return `{
   "base": "cream",

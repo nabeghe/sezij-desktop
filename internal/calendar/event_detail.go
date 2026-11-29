@@ -8,7 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 type EventBlockKind uint8
@@ -423,7 +423,7 @@ func eventCachePaths(rawURL string) (jsonPath, imgPath string) {
 	if localAppData == "" || rawURL == "" {
 		return "", ""
 	}
-	dir := filepath.Join(localAppData, "Sezji", "events")
+	dir := filepath.Join(localAppData, "Sezij", "events")
 	_ = os.MkdirAll(dir, 0o755)
 	key := fnv64aHex(rawURL)
 	return filepath.Join(dir, key+".json"), filepath.Join(dir, key+".img")

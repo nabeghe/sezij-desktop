@@ -13,7 +13,7 @@ if (-not $windres) {
 }
 
 Write-Host "Compiling Windows resources..."
-& $windres.Source -i "resources/app.rc" -O coff -F pe-x86-64 -o "cmd/sezji/resource_windows_amd64.syso"
+& $windres.Source -i "resources/app.rc" -O coff -F pe-x86-64 -o "cmd/sezij/resource_windows_amd64.syso"
 if ($LASTEXITCODE -ne 0) { throw "windres failed for resources/app.rc" }
 
 & $windres.Source -i "resources/setup.rc" -O coff -F pe-x86-64 -o "cmd/setup/resource_windows_amd64.syso"
@@ -24,12 +24,12 @@ $env:CGO_ENABLED = "0"
 $env:GOOS = "windows"
 $env:GOARCH = "amd64"
 
-$sezjiExe = Join-Path $outDir "sezji.exe"
+$sezijExe = Join-Path $outDir "sezij.exe"
 $setupExe = Join-Path $outDir "setup.exe"
 
-Write-Host "Building sezji.exe..."
-go build -trimpath -ldflags="-s -w -H windowsgui -buildid=" -o $sezjiExe ./cmd/sezji
-if ($LASTEXITCODE -ne 0) { throw "go build failed for sezji.exe" }
+Write-Host "Building sezij.exe..."
+go build -trimpath -ldflags="-s -w -H windowsgui -buildid=" -o $sezijExe ./cmd/sezij
+if ($LASTEXITCODE -ne 0) { throw "go build failed for sezij.exe" }
 
 Write-Host "Building setup.exe..."
 go build -trimpath -ldflags="-s -w -H windowsgui -buildid=" -o $setupExe ./cmd/setup
@@ -51,20 +51,20 @@ if ($upxCmd) {
 }
 if ($upxPath) {
     Write-Host "Compressing executables with UPX..."
-    & $upxPath --best --lzma --force-overwrite $sezjiExe
-    if ($LASTEXITCODE -ne 0) { throw "upx failed for sezji.exe" }
+    & $upxPath --best --lzma --force-overwrite $sezijExe
+    if ($LASTEXITCODE -ne 0) { throw "upx failed for sezij.exe" }
     & $upxPath --best --lzma --force-overwrite $setupExe
     if ($LASTEXITCODE -ne 0) { throw "upx failed for setup.exe" }
 } else {
     Write-Warning "upx not found; skipping binary compression."
 }
 
-# 4. Append sezji.exe payload overlay to setup.exe:
-#    [sezji.exe bytes][magic "SEZJIPY1"][uint64le payload size]
-Write-Host "Appending sezji.exe payload overlay to setup.exe..."
-$payloadBytes = [System.IO.File]::ReadAllBytes($sezjiExe)
+# 4. Append sezij.exe payload overlay to setup.exe:
+#    [sezij.exe bytes][magic "SEZIJPY1"][uint64le payload size]
+Write-Host "Appending sezij.exe payload overlay to setup.exe..."
+$payloadBytes = [System.IO.File]::ReadAllBytes($sezijExe)
 $setupBytes = [System.IO.File]::ReadAllBytes($setupExe)
-$magicBytes = [System.Text.Encoding]::ASCII.GetBytes("SEZJIPY1")
+$magicBytes = [System.Text.Encoding]::ASCII.GetBytes("SEZIJPY1")
 
 $keep = $setupBytes.Length
 if ($setupBytes.Length -ge 16) {
@@ -95,4 +95,4 @@ try {
 }
 
 Write-Host "Build complete:"
-Get-Item $sezjiExe, $setupExe | Format-Table Name, Length, LastWriteTime
+Get-Item $sezijExe, $setupExe | Format-Table Name, Length, LastWriteTime

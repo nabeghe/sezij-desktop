@@ -6,13 +6,13 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 const (
-	badgeSettingsClassName = "SezjiBadgeSettingsWindow"
+	badgeSettingsClassName = "SezijBadgeSettingsWindow"
 	badgeSettingsAnimTimer = 1
 )
 

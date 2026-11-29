@@ -7,18 +7,18 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/calendar"
-	"sezji/internal/graphics"
-	"sezji/internal/taskbar"
-	"sezji/internal/ui"
-	"sezji/internal/win32"
+	"sezij/internal/calendar"
+	"sezij/internal/graphics"
+	"sezij/internal/taskbar"
+	"sezij/internal/ui"
+	"sezij/internal/win32"
 )
 
 const (
-	messageWindowClass = "SezjiMessageWindow"
+	messageWindowClass = "SezijMessageWindow"
 	runKeyPath         = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValueName       = "Sezji"
-	settingsKeyPath    = `Software\Herminal\Sezji`
+	runValueName       = "Sezij"
+	settingsKeyPath    = `Software\Herminal\Sezij`
 	startAtLogonValue  = "StartAtLogon"
 )
 
@@ -432,7 +432,7 @@ func (a *ClockApp) createMessageWindow() bool {
 
 	a.hwnd = win32.CreateWindowEx(
 		win32.WS_EX_TOOLWINDOW|win32.WS_EX_LAYERED,
-		messageWindowClass, "Sezji", win32.WS_POPUP,
+		messageWindowClass, "Sezij", win32.WS_POPUP,
 		-32000, -32000, 1, 1, 0, 0, a.instance, a.id,
 	)
 	if a.hwnd == 0 {
@@ -922,7 +922,7 @@ func taskbarIsUnderClock(placement taskbar.ClockPlacement, cursor win32.POINT, u
 	if win32.GetAncestor(hit, win32.GA_ROOT) == placement.TaskbarWindow {
 		return true
 	}
-	// Explorer's own XAML/tooltip host windows share its process ID, and Sezji's own windows are safe.
+	// Explorer's own XAML/tooltip host windows share its process ID, and Sezij's own windows are safe.
 	taskbarPID := win32.GetWindowThreadProcessId(placement.TaskbarWindow)
 	hitPID := win32.GetWindowThreadProcessId(hit)
 	return hitPID == win32.GetCurrentProcessId() || (taskbarPID != 0 && hitPID == taskbarPID)

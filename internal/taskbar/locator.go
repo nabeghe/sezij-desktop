@@ -7,7 +7,7 @@ import (
 	"syscall"
 	"time"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 const (

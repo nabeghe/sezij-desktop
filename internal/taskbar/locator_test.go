@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 func TestLocatorStartStopAndUIA(t *testing.T) {

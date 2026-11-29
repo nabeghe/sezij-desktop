@@ -3,7 +3,7 @@ package graphics
 import (
 	"os"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 // Device owns the shared GPU and DirectWrite resources used by every card window:

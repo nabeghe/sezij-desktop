@@ -3,7 +3,7 @@ package ui
 import (
 	"math"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 func drawIconButtonBg(context uintptr, rect win32.RECT, hovered bool, pillBrush, borderBrush uintptr, s float32) {

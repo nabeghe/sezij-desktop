@@ -3,7 +3,7 @@ package calendar
 import (
 	"testing"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 func TestJalaliToGregorianRoundTrip(t *testing.T) {

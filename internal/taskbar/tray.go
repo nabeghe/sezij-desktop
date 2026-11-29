@@ -4,7 +4,7 @@ import (
 	"syscall"
 	"unsafe"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 type TrayIcon struct {

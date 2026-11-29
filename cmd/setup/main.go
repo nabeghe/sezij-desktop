@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"sezji/internal/setup"
-	"sezji/internal/win32"
+	"sezij/internal/setup"
+	"sezij/internal/win32"
 )
 
 const minimumVisibleMs = 1400

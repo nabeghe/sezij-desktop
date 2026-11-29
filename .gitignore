@@ -3,5 +3,5 @@ dist/
 *.exe
 *.tmp
 *.log
-cmd/sezji/*.syso
+cmd/sezij/*.syso
 cmd/setup/*.syso

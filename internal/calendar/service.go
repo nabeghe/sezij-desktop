@@ -9,7 +9,7 @@ import (
 	"unicode/utf16"
 	"unicode/utf8"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 const (
@@ -1211,7 +1211,7 @@ func cacheFilePath() string {
 	if localAppData == "" {
 		return ""
 	}
-	dir := filepath.Join(localAppData, "Sezji")
+	dir := filepath.Join(localAppData, "Sezij")
 	_ = os.MkdirAll(dir, 0o755)
 	return filepath.Join(dir, "today.json")
 }

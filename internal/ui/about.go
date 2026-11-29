@@ -8,12 +8,12 @@ import (
 	"unicode/utf16"
 	"unsafe"
 
-	"sezji/internal/graphics"
-	"sezji/internal/win32"
+	"sezij/internal/graphics"
+	"sezij/internal/win32"
 )
 
 const (
-	aboutClassName      = "SezjiAboutWindow"
+	aboutClassName      = "SezijAboutWindow"
 	aboutAnimationTimer = 1
 	aboutCopyTimer      = 2
 	aboutCopyFeedbackMs = 1600

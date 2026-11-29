@@ -4,13 +4,13 @@ const (
 	FontResourceID       uint16 = 200
 	SplashIconResourceID uint16 = 400
 
-	AppExeName       = "sezji.exe"
+	AppExeName       = "sezij.exe"
 	UninstallExeName = "uninstall.exe"
-	ProductName      = "Sezji"
+	ProductName      = "Sezij"
 	Version          = "1.0.0"
 	Publisher        = "Herminal"
 
-	PayloadMagic       = "SEZJIPY1"
+	PayloadMagic       = "SEZIJPY1"
 	PayloadMagicSize   = 8
 	PayloadTrailerSize = 16
 )

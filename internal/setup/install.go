@@ -8,17 +8,17 @@ import (
 	"runtime"
 	"strings"
 
-	"sezji/internal/win32"
+	"sezij/internal/win32"
 )
 
 const (
-	installDirName    = "sezji"
+	installDirName    = "sezij"
 	programsDirName   = "Programs"
-	shortcutName      = "sezji.lnk"
+	shortcutName      = "sezij.lnk"
 	runKeyPath        = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValueName      = "sezji"
-	uninstallKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Uninstall\sezji`
-	settingsKeyPath   = `Software\Herminal\sezji`
+	runValueName      = "sezij"
+	uninstallKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Uninstall\sezij`
+	settingsKeyPath   = `Software\Herminal\sezij`
 	startAtLogonValue = "StartAtLogon"
 )
 
@@ -46,7 +46,7 @@ func clamp01(v float32) float32 {
 	return v
 }
 
-// ExtractPayloadFromFile reads the appended sezji.exe overlay from srcPath and
+// ExtractPayloadFromFile reads the appended sezij.exe overlay from srcPath and
 // writes it to destPath, reporting byte progress in [0, weight].
 func ExtractPayloadFromFile(srcPath, destPath string, weight float32, progress ProgressCallback) bool {
 	in, err := os.Open(srcPath)
@@ -178,7 +178,7 @@ func Install(progress ProgressCallback) bool {
 	shortcutsOk := true
 	if startMenuDir != "" {
 		lnkPath := filepath.Join(startMenuDir, "Programs", shortcutName)
-		if !win32.CreateShellShortcut(lnkPath, appExe, dir, "Sezji - Windows 11 taskbar date popover") {
+		if !win32.CreateShellShortcut(lnkPath, appExe, dir, "Sezij - Windows 11 taskbar date popover") {
 			shortcutsOk = false
 		}
 	}
@@ -210,7 +210,7 @@ func Uninstall(progress ProgressCallback) {
 		}
 	}
 
-	win32.RunHiddenProcess("taskkill /f /im sezji.exe", 5000)
+	win32.RunHiddenProcess("taskkill /f /im sezij.exe", 5000)
 	report(0.15)
 
 	dir := InstallDir()
